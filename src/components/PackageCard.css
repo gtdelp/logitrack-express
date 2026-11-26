@@ -1,0 +1,76 @@
+.package-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 0 10px 12px;
+  border-left: 4px solid var(--lt-status-color, transparent);
+}
+
+.package-card--in_transit {
+  --lt-status-color: #3d5a80;
+}
+.package-card--inspected {
+  --lt-status-color: #2f6b3a;
+}
+.package-card--rejected {
+  --lt-status-color: #8a2a2a;
+}
+
+.package-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.package-card__code {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.package-card__meta {
+  color: #6b7280 !important;
+  font-size: 0.85rem;
+}
+
+.package-card__badges {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.badge {
+  font-size: 0.72rem;
+  padding: 4px 8px;
+}
+
+.badge--priority-critical {
+  --background: #c0392b;
+  --color: #f5b7b1;
+}
+.badge--priority-standard {
+  --background: #34495e;
+  --color: #7f8c8d;
+}
+.badge--priority-low {
+  --background: #2c3e50;
+  --color: #5d6d7e;
+}
+
+.badge--status-in_transit {
+  --background: #3d5a80;
+  --color: #98c1d9;
+}
+.badge--status-inspected {
+  --background: #2f6b3a;
+  --color: #7bc67e;
+}
+.badge--status-rejected {
+  --background: #8a2a2a;
+  --color: #e57373;
+}
+
+.package-card__actions {
+  display: flex;
+  flex-shrink: 0;
+}

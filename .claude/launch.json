@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ionic-serve",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["ionic", "serve", "--no-open", "--port", "8100"],
+      "port": 8100
+    },
+    {
+      "name": "preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "preview", "--port", "4173", "--strictPort"],
+      "port": 4173
+    }
+  ]
+}

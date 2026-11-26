@@ -1,0 +1,10 @@
+.priority-select {
+  max-width: 150px;
+  padding-inline-end: 12px;
+}
+
+.empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  color: #6b7280;
+}
