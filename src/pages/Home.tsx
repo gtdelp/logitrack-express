@@ -74,6 +74,10 @@ const Home: React.FC = () => {
       </IonHeader>
 
       <IonContent fullscreen>
+        {/* Región viva: el lector de pantalla anuncia el resultado del filtro (WCAG 4.1.3). */}
+        <p className="visually-hidden" role="status" aria-live="polite">
+          {visible.length === 1 ? '1 paquete visible' : `${visible.length} paquetes visibles`}
+        </p>
         {visible.length > 0 ? (
           <IonList>
             {visible.map((pkg) => (
@@ -84,17 +88,19 @@ const Home: React.FC = () => {
                 <IonItemOptions side="end">
                   <IonItemOption
                     color="success"
+                    aria-label={`Marcar ${pkg.trackingCode} como inspeccionado`}
                     disabled={pkg.status === 'INSPECTED'}
                     onClick={() => handleStatusChange({ id: pkg.id, newStatus: 'INSPECTED' })}
                   >
-                    <IonIcon slot="icon-only" icon={checkmarkCircleOutline} />
+                    <IonIcon slot="icon-only" icon={checkmarkCircleOutline} aria-hidden="true" />
                   </IonItemOption>
                   <IonItemOption
                     color="danger"
+                    aria-label={`Marcar ${pkg.trackingCode} como rechazado`}
                     disabled={pkg.status === 'REJECTED'}
                     onClick={() => handleStatusChange({ id: pkg.id, newStatus: 'REJECTED' })}
                   >
-                    <IonIcon slot="icon-only" icon={closeCircleOutline} />
+                    <IonIcon slot="icon-only" icon={closeCircleOutline} aria-hidden="true" />
                   </IonItemOption>
                 </IonItemOptions>
               </IonItemSliding>
@@ -103,6 +109,7 @@ const Home: React.FC = () => {
         ) : (
           <div className="empty-state">
             <p>No hay paquetes que coincidan con la búsqueda.</p>
+            <p>Revisa el código o cambia el filtro de prioridad.</p>
           </div>
         )}
       </IonContent>

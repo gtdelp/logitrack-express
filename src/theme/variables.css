@@ -1,2 +1,48 @@
 /* For information on how to create your own theme, please refer to:
 http://ionicframework.com/docs/theming/ */
+
+/* ===== LogiTrack Express: tokens de accesibilidad (Tarea 4) ===== */
+:root {
+  /* 9.09:1 sobre #1e1e1e y 10.21:1 sobre #121212 (WCAG 1.4.3). */
+  --lt-text-secondary: #b8c0cc;
+  /* Indicador de foco amarillo: 11.8:1 sobre el fondo oscuro (WCAG 2.4.7 / 1.4.11). */
+  --lt-focus-ring: #ffd54f;
+}
+
+/* Foco de teclado siempre visible, también dentro del Shadow DOM de Ionic. */
+:focus-visible,
+ion-button::part(native):focus-visible,
+ion-item-option::part(native):focus-visible,
+ion-select::part(container):focus-visible {
+  outline: 3px solid var(--lt-focus-ring);
+  outline-offset: 2px;
+}
+ion-button.ion-focused,
+ion-item-option.ion-focused,
+ion-searchbar.searchbar-has-focus {
+  outline: 3px solid var(--lt-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Texto sólo para lectores de pantalla. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respeta la preferencia de movimiento reducido del sistema (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

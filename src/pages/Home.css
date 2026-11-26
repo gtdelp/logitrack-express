@@ -6,5 +6,5 @@
 .empty-state {
   padding: 48px 24px;
   text-align: center;
-  color: #6b7280;
+  color: var(--lt-text-secondary);
 }
