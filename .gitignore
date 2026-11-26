@@ -35,3 +35,6 @@ yarn-error.log*
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Memoria (contiene datos personales del alumno; se entrega por la plataforma, no en el repo)
+memoria/
