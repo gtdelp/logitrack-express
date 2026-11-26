@@ -1,0 +1,9 @@
+PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express> npx tsc --noEmit
+(sin errores, código de salida 0)
+
+PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express> npx vitest run
+ RUN  v5.1.2 C:/Users/Guillermo/Documents/FP DAM G/DAM 2º/Desarrollo de Interfaces/logitrack-express
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  12:52:49
+   Duration  3.33s (environment 70%, setup 15%, transform 9%, import 4%, tests 1%)

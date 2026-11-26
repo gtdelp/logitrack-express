@@ -1,0 +1,16 @@
+PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express> npm run build
+> logitrack-express@0.0.1 build
+> tsc && vite build
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 212 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                               1.53 kB │ gzip:   0.67 kB
+dist/assets/index-CO1zOscM.css                1.87 kB │ gzip:   0.81 kB
+dist/assets/vendor-ionic-XPPcpZCU.css        45.31 kB │ gzip:   6.96 kB
+dist/assets/rolldown-runtime-QQ38H6s1.js      0.78 kB │ gzip:   0.45 kB
+dist/assets/index-riVhE20B.js                 7.61 kB │ gzip:   3.10 kB
+dist/assets/vendor-react-Dc0wcx8s.js        169.38 kB │ gzip:  54.17 kB
+dist/assets/vendor-ionic-BLSf3na8.js      1,231.64 kB │ gzip: 262.97 kB
+✓ built in 257ms
