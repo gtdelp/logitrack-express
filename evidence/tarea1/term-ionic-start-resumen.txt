@@ -1,0 +1,14 @@
+PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces> ionic start logitrack-express blank --type=react
+√ Preparing directory .\logitrack-express in 354.70μs
+√ Downloading and extracting blank starter in 795.27ms
+> ionic integrations enable capacitor --quiet -- logitrack-express io.ionic.starter
+> npm.cmd i --save -E @capacitor/core@latest
+
+added 397 packages, and audited 398 packages in 41s
+
+   [... 137 líneas de npm (avisos de financiación y auditoría) omitidas; log completo en evidence/tarea1/ionic-start.log ...]
+Initialized empty Git repository in C:/Users/Guillermo/Documents/FP DAM G/DAM 2º/Desarrollo de Interfaces/logitrack-express/.git/
+[master (root-commit) ed9eb5a] Initial commit
+Your Ionic app is ready! Follow these next steps:
+- Go to your new project: cd .\logitrack-express
+- Run ionic serve within the app directory to see your app in the browser

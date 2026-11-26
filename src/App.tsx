@@ -29,16 +29,20 @@ import '@ionic/react/css/display.css';
 
 /* import '@ionic/react/css/palettes/dark.always.css'; */
 /* import '@ionic/react/css/palettes/dark.class.css'; */
-import '@ionic/react/css/palettes/dark.system.css';
+/* Tema oscuro fijo: almacén con baja luminosidad. */
+import '@ionic/react/css/palettes/dark.always.css';
 
 /* Theme variables */
 import './theme/variables.css';
 
-setupIonicReact();
+// Sin animaciones de Ionic si el sistema pide movimiento reducido.
+setupIonicReact({
+  animated: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+});
 
 const App: React.FC = () => (
   <IonApp>
-    <IonReactRouter>
+    <IonReactRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <IonRouterOutlet>
         <Route path="/home" element={<Home />} />
         <Route path="/" element={<Navigate to="/home" replace />} />

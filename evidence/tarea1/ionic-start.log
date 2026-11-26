@@ -1,0 +1,178 @@
+﻿√ Preparing directory .\logitrack-express in 354.70μs
+√ Downloading and extracting blank starter in 795.27ms
+> ionic integrations enable capacitor --quiet -- logitrack-express io.ionic.starter
+> npm.cmd i --save -E @capacitor/core@latest
+
+added 397 packages, and audited 398 packages in 41s
+
+79 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   core-js@3.51.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+> npm.cmd i -D -E @capacitor/cli@latest
+
+added 80 packages, and audited 478 packages in 4s
+
+89 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   core-js@3.51.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+> npm.cmd i --save -E @capacitor/haptics @capacitor/app @capacitor/keyboard @capacitor/status-bar
+
+added 4 packages, and audited 482 packages in 2s
+
+89 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   core-js@3.51.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+> capacitor.cmd init logitrack-express io.ionic.starter --web-dir dist
+√ Creating capacitor.config.ts in C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express in 1.11ms
+[success] capacitor.config.ts created!
+
+Next steps: 
+https://capacitorjs.com/docs/getting-started#where-to-go-next
+[OK] Integration capacitor added!
+
+Installing dependencies may take several minutes.
+
+  ──────────────────────────────────────────────────────────────────────
+
+      Ionic Enterprise, platform and solutions for teams by Ionic
+
+                  Powerful library of native APIs 
+                 A supercharged platform for teams 
+
+         Learn more: https://ion.link/enterprise 
+
+  ──────────────────────────────────────────────────────────────────────
+
+
+> npm.cmd i
+
+up to date, audited 482 packages in 1s
+
+89 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+node.exe : npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+En C:\Users\Guillermo\AppData\Roaming\npm\ionic.ps1: 24 Carácter: 5
++     & "node$exe"  "$basedir/node_modules/@ionic/cli/bin/ionic" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn instal...y allowScripts::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm warn install-scripts   core-js@3.51.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+> git.exe init
+Initialized empty Git repository in C:/Users/Guillermo/Documents/FP DAM G/DAM 2º/Desarrollo de Interfaces/logitrack-express/.git/
+
+Join the Ionic Community! 💙
+
+Connect with millions of developers on the Ionic Forum and get access to live events, news updates, and more.
+
+--no-confirm: Create free Ionic account? No
+> git.exe add -A
+warning: in the working copy of '.browserslistrc', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.editorconfig', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.prettierignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.vscode/extensions.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'capacitor.config.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'e2e/app.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eslint.config.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ionic.config.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'playwright.config.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'public/manifest.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/App.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ExploreContainer.css', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'src/components/ExploreContainer.tsx', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'src/main.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Home.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/setupTests.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/theme/variables.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/vite-env.d.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.e2e.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.node.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'vite.config.ts', LF will be replaced by CRLF the next time Git touches it
+> git.exe commit -m "Initial commit" --no-gpg-sign
+[master (root-commit) ed9eb5a] Initial commit
+ 29 files changed, 8329 insertions(+)
+ create mode 100644 .browserslistrc
+ create mode 100644 .editorconfig
+ create mode 100644 .gitignore
+ create mode 100644 .prettierignore
+ create mode 100644 .vscode/extensions.json
+ create mode 100644 capacitor.config.ts
+ create mode 100644 e2e/app.spec.ts
+ create mode 100644 eslint.config.js
+ create mode 100644 index.html
+ create mode 100644 ionic.config.json
+ create mode 100644 package-lock.json
+ create mode 100644 package.json
+ create mode 100644 playwright.config.ts
+ create mode 100644 public/favicon.png
+ create mode 100644 public/manifest.json
+ create mode 100644 src/App.test.tsx
+ create mode 100644 src/App.tsx
+ create mode 100644 src/components/ExploreContainer.css
+ create mode 100644 src/components/ExploreContainer.tsx
+ create mode 100644 src/main.tsx
+ create mode 100644 src/pages/Home.css
+ create mode 100644 src/pages/Home.tsx
+ create mode 100644 src/setupTests.ts
+ create mode 100644 src/theme/variables.css
+ create mode 100644 src/vite-env.d.ts
+ create mode 100644 tsconfig.e2e.json
+ create mode 100644 tsconfig.json
+ create mode 100644 tsconfig.node.json
+ create mode 100644 vite.config.ts
+
+Your Ionic app is ready! Follow these next steps:
+
+- Go to your new project: cd .\logitrack-express
+- Run ionic serve within the app directory to see your app in the browser
+- Run ionic capacitor add to add a native iOS or Android project using Capacitor
+- Generate your app icon and splash screens using cordova-res --skip-config --copy
+- Explore the Ionic docs for components, tutorials, and more: https://ion.link/docs
+- Building an enterprise app? Ionic has Enterprise Support and Features: https://ion.link/enterprise-edition

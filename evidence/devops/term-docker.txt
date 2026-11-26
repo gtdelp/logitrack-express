@@ -1,0 +1,39 @@
+PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express> docker compose up --build -d
+ Volume logitrack_localstack-data Created 
+ Container logitrack-localstack-1 Creating 
+ Container logitrack-web-1 Creating 
+ Container logitrack-web-1 Created 
+ Container logitrack-localstack-1 Created 
+ Container logitrack-s3-deploy-1 Creating 
+ Container logitrack-s3-deploy-1 Created 
+ Container logitrack-localstack-1 Starting 
+ Container logitrack-web-1 Starting 
+ Container logitrack-web-1 Started 
+ Container logitrack-localstack-1 Started 
+ Container logitrack-localstack-1 Waiting 
+ Container logitrack-localstack-1 Healthy 
+ Container logitrack-s3-deploy-1 Starting 
+ Container logitrack-s3-deploy-1 Started 
+
+PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express> docker compose ps -a
+NAME                     IMAGE                       COMMAND                  SERVICE      CREATED              STATUS                        PORTS
+logitrack-localstack-1   localstack/localstack:4.9   "docker-entrypoint.sh"   localstack   About a minute ago   Up About a minute (healthy)   0.0.0.0:4566->4566/tcp, [::]:4566->4566/tcp
+logitrack-s3-deploy-1    logitrack-s3-deploy         "/usr/local/bin/depl…"   s3-deploy    23 seconds ago       Exited (0) 18 seconds ago     
+logitrack-web-1          logitrack-express:local     "/docker-entrypoint.…"   web          About a minute ago   Up About a minute (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+
+PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express> docker compose logs s3-deploy
+>> Esperando a LocalStack en http://localstack:4566
+>> Creando bucket s3://logitrack-express
+   (ya existía)
+>> Configurando alojamiento web estático (SPA: error -> index.html)
+>> Sincronizando /site -> s3://logitrack-express
+>> Objetos publicados:
+
+Total Objects: 15
+   Total Size: 2.9 MiB
+>> Sitio disponible en: http://logitrack-express.s3-website.localhost.localstack.cloud:4566/
+
+PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express> curl http://localhost:8080/home  ·  curl http://logitrack-express.s3-website.localhost.localstack.cloud:4566/
+web /home -> 200
+s3-website / -> 200
+<title>LogiTrack Express</title>

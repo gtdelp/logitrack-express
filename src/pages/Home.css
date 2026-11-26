@@ -1,0 +1,15 @@
+.priority-select {
+  max-width: 150px;
+  padding-inline-end: 12px;
+}
+
+.empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--lt-text-secondary);
+}
+
+/* Mientras React recalcula la lista diferida se atenúa ligeramente. */
+.list--stale {
+  opacity: 0.85;
+}

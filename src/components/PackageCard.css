@@ -1,0 +1,86 @@
+/*
+ * Paleta corregida tras la auditoría (Tarea 4). Contrastes medidos sobre el
+ * fondo del ítem (#1e1e1e): texto secundario 9.09:1, insignias >= 6.54:1,
+ * bordes de estado >= 4.78:1 (WCAG 1.4.3 texto y 1.4.11 elementos no textuales).
+ */
+.package-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 0 10px 12px;
+  border-left: 4px solid var(--lt-status-color, transparent);
+}
+
+.package-card--in_transit {
+  --lt-status-color: #64a8ff;
+}
+.package-card--inspected {
+  --lt-status-color: #66bb6a;
+}
+.package-card--rejected {
+  --lt-status-color: #ef5350;
+}
+
+.package-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.package-card__code {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.package-card__meta {
+  color: var(--lt-text-secondary) !important;
+  font-size: 0.875rem;
+}
+
+.package-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.badge {
+  --color: #ffffff;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+}
+
+.badge--priority-critical {
+  --background: #b3261e;
+}
+.badge--priority-standard {
+  --background: #3b4a5a;
+}
+.badge--priority-low {
+  --background: #4d5560;
+}
+
+.badge--status-in_transit {
+  --background: #1f4e8c;
+}
+.badge--status-inspected {
+  --background: #1b5e20;
+}
+.badge--status-rejected {
+  --background: #8e1b1b;
+}
+
+.package-card__actions {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Objetivo táctil de 48 px: el operario puede llevar guantes (ergonomía, WCAG 2.5.8). */
+.package-card__actions ion-button {
+  --padding-start: 10px;
+  --padding-end: 10px;
+  min-width: 48px;
+  min-height: 48px;
+  font-size: 1.1rem;
+}

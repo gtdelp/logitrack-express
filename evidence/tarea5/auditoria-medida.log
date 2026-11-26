@@ -1,0 +1,10 @@
+ RUN  v5.1.2 C:/Users/Guillermo/Documents/FP DAM G/DAM 2º/Desarrollo de Interfaces/logitrack-express
+ ✓ src/tarea5/ia-rxjs-auditoria.test.tsx > Tarea 5 · auditoría medida de la respuesta de la IA > con la limpieza de la IA, al desmontar no queda ninguna suscripción viva 13ms
+ ✓ src/tarea5/ia-rxjs-auditoria.test.tsx > Tarea 5 · auditoría medida de la respuesta de la IA > sin la limpieza (error típico), la suscripción sobrevive al componente: fuga de memoria 2ms
+ ✓ src/tarea5/ia-rxjs-auditoria.test.tsx > Tarea 5 · auditoría medida de la respuesta de la IA > desfase de concurrencia: durante 300 ms la lista no corresponde al texto escrito 4ms
+ ✓ src/tarea5/ia-rxjs-auditoria.test.tsx > Tarea 5 · auditoría medida de la respuesta de la IA > versión final: resultado coherente sin temporizadores ni suscripciones 2ms
+ ✓ src/tarea5/ia-rxjs-auditoria.test.tsx > Tarea 5 · auditoría medida de la respuesta de la IA > la app final no importa rxjs en ningún módulo de producción 1ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:18:09
+   Duration  2.32s (environment 69%, setup 14%, import 12%, transform 4%, tests 1%)
