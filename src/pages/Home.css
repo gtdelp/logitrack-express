@@ -8,3 +8,8 @@
   text-align: center;
   color: var(--lt-text-secondary);
 }
+
+/* Mientras React recalcula la lista diferida se atenúa ligeramente. */
+.list--stale {
+  opacity: 0.85;
+}
