@@ -4,7 +4,10 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 
 const container = document.getElementById('root');
-const root = createRoot(container!);
+if (!container) {
+  throw new Error('No existe el elemento #root en index.html');
+}
+const root = createRoot(container);
 root.render(
   <React.StrictMode>
     <App />

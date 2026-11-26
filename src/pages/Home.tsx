@@ -15,27 +15,25 @@ import {
   IonToolbar,
 } from '@ionic/react';
 import { checkmarkCircleOutline, closeCircleOutline } from 'ionicons/icons';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import PackageCard from '../components/PackageCard';
+import { isPriorityFilter, usePackageFilter, type PriorityFilter } from '../hooks/usePackageFilter';
 import { PRIORITY_LABEL } from '../models/package.labels';
-import { PRIORITIES, type PackagePriority, type StatusChangeEvent } from '../models/package.model';
+import { PRIORITIES, type StatusChangeEvent } from '../models/package.model';
 import { packageService, usePackages } from '../services/package.service';
 import './Home.css';
 
-type PriorityFilter = PackagePriority | 'ALL';
+
+
 
 const Home: React.FC = () => {
   const packages = usePackages();
   const [priority, setPriority] = useState<PriorityFilter>('ALL');
   const [query, setQuery] = useState('');
 
-  const visible = useMemo(() => {
-    const term = query.trim().toUpperCase();
-    return packages.filter(
-      (p) => (priority === 'ALL' || p.priority === priority) && p.trackingCode.includes(term),
-    );
-  }, [packages, priority, query]);
+  // Tarea 5: filtrado reactivo sin suscripciones manuales (ver hooks/usePackageFilter.ts).
+  const { visible, isStale } = usePackageFilter(packages, query, priority);
 
   // El padre es el único que habla con el servicio: el hijo sólo emite.
   const handleStatusChange = useCallback(({ id, newStatus }: StatusChangeEvent) => {
@@ -54,7 +52,10 @@ const Home: React.FC = () => {
             labelPlacement="stacked"
             interface="popover"
             value={priority}
-            onIonChange={(e) => setPriority(e.detail.value as PriorityFilter)}
+            onIonChange={(e) => {
+              const value: unknown = e.detail.value;
+              if (isPriorityFilter(value)) setPriority(value);
+            }}
           >
             <IonSelectOption value="ALL">Todas</IonSelectOption>
             {PRIORITIES.map((p) => (
@@ -79,7 +80,7 @@ const Home: React.FC = () => {
           {visible.length === 1 ? '1 paquete visible' : `${visible.length} paquetes visibles`}
         </p>
         {visible.length > 0 ? (
-          <IonList>
+          <IonList className={isStale ? 'list--stale' : undefined} aria-busy={isStale}>
             {visible.map((pkg) => (
               <IonItemSliding key={pkg.id}>
                 <IonItem lines="full">
