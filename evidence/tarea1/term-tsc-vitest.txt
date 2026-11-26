@@ -1,9 +1,30 @@
 PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express> npx tsc --noEmit
 (sin errores, código de salida 0)
 
-PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express> npx vitest run
+PS C:\Users\Guillermo\Documents\FP DAM G\DAM 2º\Desarrollo de Interfaces\logitrack-express> npx vitest run --reporter=verbose
  RUN  v5.1.2 C:/Users/Guillermo/Documents/FP DAM G/DAM 2º/Desarrollo de Interfaces/logitrack-express
- Test Files  3 passed (3)
-      Tests  12 passed (12)
-   Start at  12:52:49
-   Duration  3.33s (environment 70%, setup 15%, transform 9%, import 4%, tests 1%)
+ ✓ src/hooks/usePackageFilter.test.ts > filterPackages > sin filtros devuelve todos los paquetes 2ms
+ ✓ src/hooks/usePackageFilter.test.ts > filterPackages > busca por trackingCode sin distinguir mayúsculas ni espacios 1ms
+ ✓ src/hooks/usePackageFilter.test.ts > filterPackages > combina búsqueda y prioridad 0ms
+ ✓ src/hooks/usePackageFilter.test.ts > usePackageFilter > recalcula al cambiar la consulta y mantiene la referencia si nada cambia 11ms
+ ✓ src/hooks/usePackageFilter.test.ts > usePackageFilter > no deja suscripciones vivas al desmontar 2ms
+ ✓ src/services/package.service.test.ts > PackageService > los datos simulados cubren todas las combinaciones prioridad × estado 2ms
+ ✓ src/services/package.service.test.ts > PackageService > todos los códigos siguen el formato LTK-XXXX-ES 0ms
+ ✓ src/services/package.service.test.ts > PackageService > updateStatus crea un estado nuevo sin mutar el anterior 1ms
+ ✓ src/services/package.service.test.ts > PackageService > notifica a los suscriptores y deja de hacerlo al cancelar 1ms
+ ✓ src/services/package.service.test.ts > PackageService > devuelve false si el id no existe o el estado no cambia 0ms
+ ✓ src/services/package.service.test.ts > PackageService > rechaza datos con códigos mal formados 1ms
+ ✓ src/tarea5/ia-rxjs-auditoria.test.tsx > Tarea 5 · auditoría medida de la respuesta de la IA > con la limpieza de la IA, al desmontar no queda ninguna suscripción viva 26ms
+ ✓ src/tarea5/ia-rxjs-auditoria.test.tsx > Tarea 5 · auditoría medida de la respuesta de la IA > sin la limpieza (error típico), la suscripción sobrevive al componente: fuga de memoria 3ms
+ ✓ src/tarea5/ia-rxjs-auditoria.test.tsx > Tarea 5 · auditoría medida de la respuesta de la IA > desfase de concurrencia: durante 300 ms la lista no corresponde al texto escrito 7ms
+ ✓ src/tarea5/ia-rxjs-auditoria.test.tsx > Tarea 5 · auditoría medida de la respuesta de la IA > versión final: resultado coherente sin temporizadores ni suscripciones 3ms
+ ✓ src/tarea5/ia-rxjs-auditoria.test.tsx > Tarea 5 · auditoría medida de la respuesta de la IA > la app final no importa rxjs en ningún módulo de producción 2ms
+ ✓ src/App.test.tsx > renders without crashing 116ms
+ ✓ src/components/PackageCard.test.tsx > PackageCard (Tarea 3) > pinta los datos recibidos por props con texto, no sólo color 189ms
+ ✓ src/components/PackageCard.test.tsx > PackageCard (Tarea 3) > emite { id, newStatus } al padre al pulsar cada acción 49ms
+ ✓ src/components/PackageCard.test.tsx > PackageCard (Tarea 3) > desactiva la acción que coincide con el estado actual 27ms
+ ✓ src/components/PackageCard.test.tsx > PackageCard (Tarea 3) > es presentacional: no importa el servicio de datos 6ms
+ Test Files  5 passed (5)
+      Tests  21 passed (21)
+   Start at  13:18:02
+   Duration  4.53s (environment 59%, transform 15%, setup 12%, import 11%, tests 3%)
