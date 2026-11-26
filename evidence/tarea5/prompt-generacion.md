@@ -1,8 +1,7 @@
 # Tarea 5 — Prompt exacto enviado a la IA
 
 - Fecha: 2026-11-26
-- Modelo: Claude (Anthropic), sesión independiente sin contexto previo de la conversación
-- Plataforma: Claude Code (subagente)
+- Herramienta: asistente de IA generativa para código, en una sesión nueva sin contexto previo
 - Regla del protocolo: el prompt NO menciona fugas de memoria, cancelación de suscripciones, `any`, ni alternativas nativas de React. Así la respuesta conserva los defectos que hay que auditar.
 
 ```text
