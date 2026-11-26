@@ -42,7 +42,7 @@ async function terminal(name, title, file) {
   await page.close();
 }
 
-await terminal('t1-terminal-ionic-start', 'Windows PowerShell — ionic start', 'evidence/tarea1/term-ionic-start.txt');
+await terminal('t1-terminal-ionic-start', 'Windows PowerShell — ionic start', 'evidence/tarea1/term-ionic-start-resumen.txt');
 await terminal('t1-terminal-tsc-vitest', 'Windows PowerShell — tsc --noEmit + vitest', 'evidence/tarea1/term-tsc-vitest.txt');
 await terminal('t1-terminal-build', 'Windows PowerShell — npm run build', 'evidence/tarea1/term-build.txt');
 await terminal('devops-terminal-docker', 'Windows PowerShell — Docker + LocalStack', 'evidence/devops/term-docker.txt');
@@ -124,7 +124,16 @@ for (const [name, file] of [
       const audit = p.locator(`#${id}`);
       if (await audit.count()) {
         await audit.locator('summary').first().click();
-        await audit.screenshot({ path: resolve(OUT, `${name}-${id}.png`) });
+        const box = await audit.boundingBox();
+        if (box) {
+          await audit.scrollIntoViewIfNeeded();
+          const b = (await audit.boundingBox()) ?? box;
+          // Recorte a 640 px: basta con la descripción y los primeros elementos que fallan.
+          await p.screenshot({
+            path: resolve(OUT, `${name}-${id}.png`),
+            clip: { x: b.x, y: b.y, width: b.width, height: Math.min(b.height, 640) },
+          });
+        }
       }
     }
   } else if (await failed.count()) {

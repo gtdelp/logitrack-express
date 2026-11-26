@@ -1,4 +1,4 @@
-# Abre la memoria en Word, actualiza el índice paginado y exporta a PDF.
+﻿# Abre la memoria en Word, actualiza el índice paginado y exporta a PDF.
 # Uso: powershell -NoProfile -File scripts/memoria/exportar_pdf.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
@@ -21,8 +21,13 @@ try {
   Write-Step 'índice actualizado'
   $doc.Save()
   Write-Step 'guardado'
-  $doc.ExportAsFixedFormat($pdf, 17, $false, 0, 0, 1, 1, 0, $true, $true, 1)
-  Write-Step "PDF exportado: $pdf"
+  # Se exporta a una ruta ASCII temporal: Word se bloquea con algunas rutas con caracteres como 'º'.
+  $tmp = [string](Join-Path $env:TEMP "memoria_export.pdf")
+  if (Test-Path $tmp) { Remove-Item $tmp -Force }
+  $doc.ExportAsFixedFormat([string]$tmp, 17)
+  Write-Step 'PDF temporal exportado'
+  Copy-Item $tmp $pdf -Force
+  Write-Step "PDF copiado: $pdf"
   $doc.Close($false)
 } finally {
   $word.Quit()

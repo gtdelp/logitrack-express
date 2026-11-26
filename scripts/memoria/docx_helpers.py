@@ -18,6 +18,9 @@ BULLET_NUM_ID = 90
 
 def setup_styles(doc) -> None:
     normal = doc.styles['Normal']
+    # La plantilla marca «Normal» con nivel de esquema 1: cualquier párrafo acabaría en el índice.
+    for lvl in normal.element.xpath('./w:pPr/w:outlineLvl'):
+        lvl.getparent().remove(lvl)
     normal.font.name = FONT
     normal.element.rPr.rFonts.set(qn('w:eastAsia'), FONT)
     normal.font.size = Pt(11)
@@ -38,6 +41,12 @@ def setup_styles(doc) -> None:
             fonts.set(qn(attr), FONT)
         for attr in ('w:asciiTheme', 'w:hAnsiTheme', 'w:eastAsiaTheme', 'w:cstheme'):
             fonts.attrib.pop(qn(attr), None)
+        ppr = st.element.get_or_add_pPr()
+        for old in ppr.xpath('./w:outlineLvl'):
+            ppr.remove(old)
+        ol = OxmlElement('w:outlineLvl')
+        ol.set(qn('w:val'), str(int(name[-1]) - 1))
+        ppr.append(ol)
         pf = st.paragraph_format
         pf.space_before = Pt(before)
         pf.space_after = Pt(after)
@@ -165,6 +174,7 @@ class Writer:
         r.font.size = Pt(10)
         add_inline(cap, caption, 10)
         par = self.doc.add_paragraph()
+        par.alignment = WD_ALIGN_PARAGRAPH.LEFT  # con justificado, Word estira las líneas que acaban en salto
         par.paragraph_format.space_after = Pt(10)
         par.paragraph_format.line_spacing = 1.0
         par.paragraph_format.left_indent = Cm(0.2)

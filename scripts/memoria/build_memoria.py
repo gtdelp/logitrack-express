@@ -26,6 +26,10 @@ CAP = 'evidence/capturas/'
 
 doc = docx.Document(str(MEM / 'plantilla.docx'))
 setup_styles(doc)
+# El logo de la cabecera de la plantilla invade el cuerpo con el margen original (1,84 cm).
+from docx.shared import Cm  # noqa: E402
+for sec in doc.sections:
+    sec.top_margin = Cm(3.2)
 P = doc.paragraphs
 
 # ------------------------------------------------------------------ PORTADA
@@ -47,8 +51,8 @@ abs_par.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 for r in abs_par.runs:
     r.font.size = Pt(10.5)
     r.bold = False
-# Las líneas vacías de la plantilla tras el ABSTRACT sobran ahora que hay texto.
-for i in (18, 19, 20):
+# Líneas vacías de la plantilla que sobran ahora que el ABSTRACT tiene texto (la portada cabe en una página).
+for i in (2, 3, 13, 14, 15, 16, 18, 19, 20, 21):
     P[i]._p.getparent().remove(P[i]._p)
 set_paragraph_text(P[22], 'Nombre del alumno o de la alumna: Guillermo Torres')
 set_paragraph_text(P[23], 'Curso académico: 2026/2027 · 2º DAM')
@@ -250,7 +254,7 @@ w.bullets(
     [
         '**Git Flow:** rama `develop` de integración y una rama `feature/*` por tarea, fusionadas con `--no-ff` para que el historial muestre cada entrega (Anexo D).',
         '**Conventional Commits:** mensajes `feat`, `fix`, `refactor`, `ci`, `perf` y `docs`, con el alcance de la tarea (`feat(t1): ...`).',
-        '**Verificación continua:** `npx tsc --noEmit`, `npx vitest run` y `npm run build` antes de cerrar cada rama. El proyecto tiene 12 tests unitarios.',
+        '**Verificación continua:** `npx tsc --noEmit`, `npx vitest run` y `npm run build` antes de cerrar cada rama. El proyecto tiene 21 tests unitarios.',
         '**Accesibilidad «auditar antes de corregir»:** la versión de las tareas 2 y 3 se etiquetó (`t3-antes-a11y`) y se auditó tal cual. Las correcciones van en su propia rama.',
         '**Evidencias reproducibles:** las capturas se generan con scripts (`scripts/evidencias/`) sobre Chrome real. Las de terminal muestran la salida real del comando, guardada en `evidence/`.',
         '**Estrategia de búsqueda:** sólo documentación oficial (React, Ionic, W3C, Google, Docker, LocalStack, GitHub, Vercel, RxJS, TypeScript), citada en APA 7 según la guía del centro.',
@@ -285,7 +289,7 @@ w.p(
     'cubren las nueve combinaciones de prioridad y estado, que el formato del código es válido y que `updateStatus` '
     'no muta el estado anterior.'
 )
-w.figure(CAP + 't1-terminal-tsc-vitest.png', 'Terminal: `npx tsc --noEmit` sin errores y 12 tests superados con Vitest.', 15.5)
+w.figure(CAP + 't1-terminal-tsc-vitest.png', 'Terminal: `npx tsc --noEmit` sin errores y 21 tests superados con Vitest.', 15.5)
 w.figure(CAP + 't1-ionic-serve-escritorio.png', 'Aplicación en ejecución local con `ionic serve` (servidor Vite en el puerto 8110).', 14)
 w.figure(CAP + 't1-devtools-inspector.png', 'Chrome con DevTools: inspector de elementos con la aplicación en emulación móvil (`<html lang="es">`).', 15.5)
 w.p(
@@ -304,8 +308,9 @@ w.p(
 )
 w.code_file('Plantilla declarativa de la página principal', 'src/pages/Home.tsx', 43, 117, 'TSX')
 w.p(
-    'El enlace de datos es unidireccional y explícito. El valor del buscador y del selector se lee del estado '
-    '(_property binding_) y sus eventos `onIonInput` / `onIonChange` lo actualizan (_event binding_). La interpolación '
+    'El buscador y el selector son **componentes controlados**, el equivalente en React del enlace bidireccional '
+    '(`[(ngModel)]`). Su valor se lee del estado (_property binding_) y sus eventos `onIonInput` / `onIonChange` lo '
+    'actualizan (_event binding_), así que vista y estado están siempre sincronizados. La interpolación '
     '`{pkg.trackingCode}` y el `className` dinámico (`package-card--${status}`) cambian el borde y las insignias '
     'según el estado del paquete.'
 )
@@ -326,7 +331,7 @@ w.figures_row(
 )
 w.figure(
     CAP + 't2-devtools-consola.png',
-    'Chrome DevTools en modo dispositivo con el panel Console: sin errores ni advertencias de renderizado («No issues»; sólo el aviso informativo de React DevTools).',
+    'Chrome DevTools en modo dispositivo (ancho y user agent de Pixel 7, 412 px) con el panel Console: sin errores ni advertencias de renderizado («No issues»; sólo el aviso informativo de React DevTools).',
     15.5,
 )
 w.p(
@@ -368,6 +373,7 @@ w.figures_row(
     ],
     6.2,
 )
+w.code_file('Pruebas del contrato del componente (props y evento)', 'src/components/PackageCard.test.tsx', 25, 47, 'TSX')
 w.p(
     '**Análisis.** El flujo es: pulsación en el hijo → evento al padre → `updateStatus` crea un estado nuevo → el '
     'servicio avisa → `useSyncExternalStore` re-renderiza. No hay estado duplicado entre padre e hijo, y el '
@@ -474,6 +480,26 @@ w.table(
     caption='Defectos detectados en la respuesta de la IA (detalle en `evidence/tarea5/analisis-critico.md`).',
     size=8.5,
 )
+w.p(
+    '**Auditoría medida, no supuesta.** Para no afirmar nada sin pruebas, el patrón literal de la IA se reprodujo en '
+    'un banco de pruebas (`src/tarea5/ia-rxjs-auditoria.test.tsx`) que cuenta las suscripciones vivas del '
+    '`BehaviorSubject` (`observed`) y controla el tiempo con temporizadores simulados. Resultados reales '
+    '(`evidence/tarea5/auditoria-medida.log`):'
+)
+w.table(
+    ['Experimento', 'Resultado medido'],
+    [
+        ['Patrón de la IA, desmontar el componente', '`observed = false`: no queda ninguna suscripción viva (la IA limpia bien)'],
+        ['Mismo patrón sin `return () => sub.unsubscribe()`', '`observed = true` tras desmontar: **fuga de memoria** demostrada'],
+        ['Escribir «C3D4» en el patrón de la IA', 'Durante 300 ms la lista sigue mostrando los 9 paquetes; sólo después muestra 1'],
+        ['Versión final con «C3D4»', 'Resultado correcto al instante, sin temporizadores ni suscripciones'],
+        ['Módulos de producción que importan `rxjs`', 'Ninguno: `rxjs` sólo existe como dependencia de desarrollo del banco de pruebas'],
+    ],
+    [6.0, 10.0],
+    caption='Mediciones del banco de pruebas de la Tarea 5 (5 tests, todos superados).',
+    size=8.5,
+)
+w.code_file('Prueba de fuga de memoria y de desfase temporal', 'src/tarea5/ia-rxjs-auditoria.test.tsx', 52, 74)
 w.p('**Análisis crítico del alumno**')
 w.quote(
     'Al revisar la respuesta de la IA comprobé primero lo que pedía el enunciado. La IA sí cancela la suscripción en '
@@ -507,7 +533,7 @@ w.table(
         ['Primitivas', 'Subject, 5 operadores, useEffect, useState', 'useDeferredValue, useMemo'],
         ['Retardo de la lista', '300 ms fijos', 'Ninguno fijo'],
         ['Dependencias nuevas', 'rxjs', 'Ninguna'],
-        ['Tests', '—', '5 tests propios (12 en total, todos OK)'],
+        ['Tests', '—', '5 del filtro + 5 de auditoría (21 en total, todos OK)'],
     ],
     [4.0, 6.0, 6.0],
     caption='Comparativa técnica: por qué la versión final es superior y segura en memoria.',
