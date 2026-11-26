@@ -41,3 +41,6 @@ yarn-error.log*
 
 # Material de referencia (enunciado, plantilla, prompts): no se publica
 /material/
+
+# Configuración local del editor/asistente
+/.claude/
