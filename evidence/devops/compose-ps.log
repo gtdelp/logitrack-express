@@ -1,0 +1,4 @@
+NAME                     IMAGE                       COMMAND                  SERVICE      CREATED              STATUS                        PORTS
+logitrack-localstack-1   localstack/localstack:4.9   "docker-entrypoint.sh"   localstack   About a minute ago   Up About a minute (healthy)   0.0.0.0:4566->4566/tcp, [::]:4566->4566/tcp
+logitrack-s3-deploy-1    logitrack-s3-deploy         "/usr/local/bin/depl…"   s3-deploy    23 seconds ago       Exited (0) 18 seconds ago     
+logitrack-web-1          logitrack-express:local     "/docker-entrypoint.…"   web          About a minute ago   Up About a minute (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp

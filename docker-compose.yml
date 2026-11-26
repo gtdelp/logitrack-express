@@ -1,0 +1,48 @@
+# Despliegue local completo: app en nginx + emulador de AWS (LocalStack) con S3.
+#   docker compose up --build -d
+#   App (nginx):        http://localhost:8080
+#   Sitio en S3 local:  http://logitrack-express.s3-website.localhost.localstack.cloud:4566/
+name: logitrack
+
+services:
+  web:
+    build:
+      context: .
+      target: runtime
+    image: logitrack-express:local
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  localstack:
+    image: localstack/localstack:4.9
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: s3
+      AWS_DEFAULT_REGION: eu-south-2
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - localstack-data:/var/lib/localstack
+
+  s3-deploy:
+    build:
+      context: .
+      target: s3-deploy
+    depends_on:
+      localstack:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: eu-south-2
+      AWS_ENDPOINT_URL: http://localstack:4566
+      BUCKET_NAME: logitrack-express
+    restart: "no"
+
+volumes:
+  localstack-data:

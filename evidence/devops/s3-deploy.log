@@ -1,0 +1,10 @@
+>> Esperando a LocalStack en http://localstack:4566
+>> Creando bucket s3://logitrack-express
+   (ya existía)
+>> Configurando alojamiento web estático (SPA: error -> index.html)
+>> Sincronizando /site -> s3://logitrack-express
+>> Objetos publicados:
+
+Total Objects: 15
+   Total Size: 2.9 MiB
+>> Sitio disponible en: http://logitrack-express.s3-website.localhost.localstack.cloud:4566/
