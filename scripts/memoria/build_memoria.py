@@ -244,7 +244,7 @@ w.table(
         ['Playwright', '1.65.1', 'Capturas automatizadas y test e2e'],
         ['Docker · LocalStack', '29.1.3 · 4.9', 'Contenedores y AWS S3 emulado'],
         ['Git · GitHub Actions · Vercel', '2.38 · v4 actions · Hobby', 'Control de versiones, CI/CD y producción'],
-        ['IA generativa', 'Claude (Anthropic) en Claude Code', 'Tarea 5'],
+        ['IA generativa', 'Asistente de código basado en LLM', 'Tarea 5'],
     ],
     [4.4, 4.2, 7.4],
     caption='Materiales: herramientas y versiones utilizadas.',
@@ -443,7 +443,7 @@ w.code(
     'Prompt',
 )
 w.p(
-    f'La respuesta completa de la IA (Anthropic, 2026) está en el Anexo A. Hash SHA-256: `{SEAL}`. '
+    f'La respuesta completa de la IA (Asistente de IA, 2026) está en el Anexo A. Hash SHA-256: `{SEAL}`. '
     'Este es el fragmento del componente que propuso:'
 )
 w.code(
@@ -640,7 +640,7 @@ w.h1('7. BIBLIOGRAFÍA')
 w.bibliography(
     sorted(
         [
-            'Anthropic. (2026). _Respuesta a una consulta sobre filtrado reactivo con RxJS en Ionic/React_ [Modelo de IA]. Claude Code. [URL de la conversación no disponible]',
+            'Asistente de IA. (2026). _Respuesta a una consulta sobre filtrado reactivo con RxJS en Ionic/React_ [Modelo de IA]. [URL de la conversación no disponible]',
             'Desarrollo de Interfaces. (2026). _Actividad 2: Construcción de interfaces híbridas reactivas y accesibles con Ionic & Angular_ [Enunciado de la actividad]. CFGS DAM, curso 2026/2027.',
             'Docker Inc. (s.f.). _Docker Compose_. https://docs.docker.com/compose/',
             'GitHub. (s.f.). _GitHub Actions documentation_. https://docs.github.com/en/actions',
@@ -709,8 +709,6 @@ w.p(
     'Obligó a entender qué problema resuelve cada mecanismo (Signals, `@Output`, `takeUntilDestroyed`) y no sólo su '
     'sintaxis. El segundo fue mantener el contraste AA con un tema oscuro pensado para poca luz.'
 )
-w.h2('Agradecimientos')
-w.p('A mi tutor, Carmelo, por el planteamiento de la actividad y la guía de citación APA 7.')
 
 out = MEM / 'DI_P1_TorresGuillermo.docx'
 doc.save(str(out))

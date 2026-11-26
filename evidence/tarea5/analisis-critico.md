@@ -2,7 +2,7 @@
 
 - Respuesta auditada: `evidence/tarea5/respuesta-ia-rxjs.md`
 - SHA-256 (`SEAL.sha256`): `1316a73fe289ace356c2c637f04b5600a7ecfdfe22b8a992215ee9ac25a1b97c`
-- Cita: Anthropic (2026), ver `cita-apa7.md`.
+- Cita: Asistente de IA (2026), ver `cita-apa7.md`.
 
 ## 1. Comprobación de los tres puntos que pide el enunciado
 
