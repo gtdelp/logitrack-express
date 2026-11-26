@@ -4,7 +4,7 @@ Herramienta: Lighthouse 12.8.2 (categoría *accessibility*, emulación móvil) s
 
 | Ejecución | Commit | Puntuación | Informe |
 |---|---|---|---|
-| Inicial | `9f63910` (tras T2/T3) | **84 / 100** | `lighthouse-inicial.report.json` / `.html` |
+| Inicial | etiqueta `t3-antes-a11y` (tras T2/T3) | **84 / 100** | `lighthouse-inicial.report.json` / `.html` |
 | Final | rama `feature/t4-accesibilidad` + `feature/build-chunks` | **100 / 100** (además: Best Practices 100, SEO 100, Performance 81 en móvil simulado) | `lighthouse-final.report.json` / `.html` |
 
 ## Tabla comparativa
