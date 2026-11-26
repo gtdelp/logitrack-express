@@ -1,4 +1,4 @@
-# Empaqueta los entregables de la Actividad 2 en Descargas.
+﻿# Empaqueta los entregables de la Actividad 2 en Descargas.
 # Uso: powershell -NoProfile -File scripts/entrega/crear_zip.ps1 -GitHub <url> -Vercel <url>
 param(
   [string]$GitHub = '',
@@ -23,6 +23,8 @@ $tar = Join-Path $env:TEMP "$name-src.zip"
 git -C $root archive --format=zip --prefix=logitrack-express/ -o $tar HEAD
 Expand-Archive -Path $tar -DestinationPath $src -Force
 Remove-Item $tar -Force
+# Repositorio Git completo (todas las ramas e historial): git clone logitrack-express.bundle
+git -C $root bundle create (Join-Path $src 'logitrack-express.bundle') --all
 
 # 3. Vercel
 $ver = Join-Path $stage '3_Deploy_Vercel'
@@ -50,7 +52,8 @@ ENTREGABLES
 3. Deploy en Vercel: $Vercel
    Configuración: 3_Deploy_Vercel/vercel.json
 
-Repositorio GitHub: $GitHub
+Repositorio Git (historial completo, Git Flow): 2_Codigo_y_Deploy_local_Docker_LocalStack_CICD/logitrack-express.bundle
+   Clonar:  git clone logitrack-express.bundle logitrack-express
 "@
 Set-Content -Path (Join-Path $stage 'LEEME.txt') -Value $leeme -Encoding UTF8
 

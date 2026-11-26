@@ -43,7 +43,7 @@ docker compose up --build -d
 ### CI/CD
 
 `.github/workflows/ci.yml`: tipos + tests + build → Lighthouse (falla si accesibilidad < 100) → imagen Docker con smoke test → despliegue en LocalStack S3.
-Producción: Vercel, enlazado al repositorio (`vercel.json`).
+Producción en Vercel: **https://logitrack-express-sooty.vercel.app** (Lighthouse móvil: 90 · 100 · 100 · 100). Configuración en `vercel.json`.
 
 ## Accesibilidad
 

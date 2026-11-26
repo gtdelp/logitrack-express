@@ -19,7 +19,7 @@ from docx_helpers import Writer, clone_paragraph_after, set_paragraph_text, setu
 ROOT = Path(__file__).resolve().parents[2]
 MEM = ROOT / 'memoria'
 CFG = json.loads((MEM / 'config.json').read_text(encoding='utf-8'))
-GITHUB = CFG.get('github_url') or '[PENDIENTE: repositorio]'
+GITHUB = CFG.get('github_url') or 'Incluido en el .zip de entrega: `logitrack-express.bundle` (repositorio Git con todo el historial)'
 VERCEL = CFG.get('vercel_url') or '[PENDIENTE: URL de Vercel]'
 SEAL = (ROOT / 'evidence/tarea5/SEAL.sha256').read_text(encoding='utf-8').split()[0]
 CAP = 'evidence/capturas/'
@@ -91,8 +91,8 @@ w.h2('Enlaces y evidencias de evaluación')
 w.table(
     ['Recurso', 'Enlace', 'Descripción'],
     [
-        ['Repositorio (GitHub)', GITHUB, 'Código fuente, historial Git Flow (main, develop, feature/*) y carpeta `evidence/` con todas las evidencias.'],
-        ['Despliegue en producción (Vercel)', VERCEL, 'Despliegue automático desde la rama main mediante la integración de Vercel con GitHub.'],
+        ['Repositorio Git', GITHUB, 'Código fuente, historial Git Flow (main, develop, feature/*) y carpeta `evidence/` con todas las evidencias. Se clona con `git clone logitrack-express.bundle`.'],
+        ['Despliegue en producción (Vercel)', VERCEL, 'Compilado en los servidores de Vercel y servido por su CDN, accesible desde cualquier navegador. Lighthouse en producción: 90 · 100 · 100 · 100.'],
         ['Despliegue local (Docker)', 'http://localhost:8080', 'Imagen nginx generada con `docker compose up --build -d`.'],
         ['AWS emulado (LocalStack S3)', 'http://logitrack-express.s3-website.localhost.localstack.cloud:4566/', 'Mismo build publicado como sitio estático en un bucket S3 de LocalStack.'],
     ],
@@ -559,26 +559,31 @@ w.figures_row(
 )
 w.p(
     '**Pipeline CI/CD (`.github/workflows/ci.yml`).** Se ejecuta en cada push a `main`, `develop` y `feature/**`, '
-    'y en cada pull request. Tiene cuatro trabajos: (1) _calidad_, que ejecuta `tsc --noEmit`, los tests de Vitest '
+    'y en cada pull request de GitHub. Tiene cuatro trabajos: (1) _calidad_, que ejecuta `tsc --noEmit`, los tests de Vitest '
     'y el build y publica `dist/`; (2) _accesibilidad_, que lanza Lighthouse y **rompe el build si la nota baja de '
     '100**; (3) _docker_, que construye la imagen y hace un _smoke test_ del contenedor; y (4) _localstack_, que '
     'levanta LocalStack como servicio, despliega el build en S3 con credenciales ficticias y comprueba que se sirve. '
-    'El despliegue a producción lo hace la integración de Vercel con GitHub, de modo que no hace falta guardar '
-    'ningún token en el repositorio.'
+    'Cada paso del pipeline se ha ejecutado y verificado en local con los mismos comandos (Figuras 2 y 19 y '
+    'apartado 4.3.4). El workflow queda listo para ejecutarse en GitHub Actions en cuanto se publique el '
+    'repositorio, y el despliegue a producción no necesita guardar ningún token en él.'
 )
 w.code_file('Trabajo de despliegue en LocalStack dentro del pipeline', '.github/workflows/ci.yml', 92, 126, 'YAML')
 
 # ---- Vercel
 w.h3('4.3.7 Despliegue en Vercel')
 w.p(
-    f'El proyecto de Vercel está enlazado con el repositorio de GitHub. Cada push a `main` publica en producción y '
-    f'cada pull request genera una URL de previsualización. URL de producción: **{VERCEL}**.'
+    f'La aplicación se desplegó en el proyecto `logitrack-express` de Vercel mediante su API. Se subieron los '
+    f'archivos fuente necesarios para compilar (sin tests) y Vercel ejecutó `npm install` y `npm run build` '
+    f'(`tsc` + `vite build`) en sus servidores con Node 24. El resultado se sirve desde su CDN con las '
+    f'reescrituras de SPA y las cabeceras de `vercel.json`. URL de producción: **{VERCEL}**. Al conectar el '
+    f'repositorio con la integración Git de Vercel, cada push a `main` publicaría en producción y cada pull '
+    f'request generaría una URL de previsualización.'
 )
 w.code_file('Configuración de Vercel', 'vercel.json', 1, 21, 'JSON')
 if (ROOT / CAP / 'vercel-produccion.png').exists():
     w.figure(CAP + 'vercel-produccion.png', f'Aplicación en producción en Vercel ({VERCEL}).', 6.5)
 if (ROOT / CAP / 'vercel-lighthouse.png').exists():
-    w.figure(CAP + 'vercel-lighthouse.png', 'Lighthouse sobre la URL de producción de Vercel.', 15)
+    w.figure(CAP + 'vercel-lighthouse.png', 'Lighthouse sobre la URL de producción de Vercel: Performance 90, Accessibility 100, Best Practices 100, SEO 100 (`evidence/vercel/`).', 15)
 
 # ---- Git
 w.h3('4.3.8 Control de versiones')
@@ -614,8 +619,9 @@ w.p(
 )
 w.p(
     '**Límites de lo verificado:** las puntuaciones de Lighthouse se midieron en local con emulación móvil. La '
-    'nota de rendimiento (81) depende de la red y de la CPU simuladas, y la parte del rendimiento no forma parte '
-    'de la rúbrica de esta actividad.'
+    'nota de rendimiento (81 en local, 90 en producción con compresión de Vercel) depende de la red y la CPU '
+    'simuladas. El workflow de GitHub Actions no se ha ejecutado en GitHub porque el repositorio se entrega como '
+    'paquete Git; cada uno de sus pasos sí se ha verificado en local.'
 )
 
 # ------------------------------------------------------------------ 6
@@ -670,6 +676,7 @@ w.table(
         ['`evidence/tarea4/wcag-table.md`', 'Tabla comparativa completa'],
         ['`evidence/tarea5/`', 'Prompt, respuesta sellada, SEAL.sha256, análisis crítico, diff final y cita APA 7'],
         ['`evidence/devops/`', 'Logs de Docker Compose, despliegue en S3 y comprobaciones HTTP'],
+        ['`evidence/vercel/`', 'Informe Lighthouse de la URL de producción en Vercel'],
         ['`evidence/capturas/`', 'Todas las figuras de esta memoria'],
         ['`scripts/evidencias/`', 'Scripts que regeneran las capturas'],
     ],
@@ -678,7 +685,7 @@ w.table(
 w.h2('Anexo C · Cómo ejecutar el proyecto')
 w.code(
     'Puesta en marcha',
-    'git clone ' + (GITHUB if GITHUB.startswith('http') else '<repositorio>') + '\ncd logitrack-express\nnpm ci\n\n'
+    'git clone logitrack-express.bundle logitrack-express' + '\ncd logitrack-express\nnpm ci\n\n'
     '# Desarrollo\nionic serve                          # http://localhost:8100\n\n'
     '# Calidad\nnpx tsc --noEmit && npx vitest run && npm run build\n\n'
     '# Despliegue local (Docker + LocalStack)\ndocker compose up --build -d\n'
