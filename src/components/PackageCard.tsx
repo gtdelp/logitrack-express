@@ -38,21 +38,24 @@ export default function PackageCard({ pkg, onStatusChange }: PackageCardProps) {
       </IonLabel>
 
       <div className="package-card__actions">
+        {/* Botones de solo icono: nombre accesible explícito (WCAG 4.1.2) e icono oculto al lector. */}
         <IonButton
           fill="clear"
           color="success"
+          aria-label={`Marcar ${pkg.trackingCode} como inspeccionado`}
           disabled={pkg.status === 'INSPECTED'}
           onClick={() => emit('INSPECTED')}
         >
-          <IonIcon slot="icon-only" icon={checkmarkCircleOutline} />
+          <IonIcon slot="icon-only" icon={checkmarkCircleOutline} aria-hidden="true" />
         </IonButton>
         <IonButton
           fill="clear"
           color="danger"
+          aria-label={`Marcar ${pkg.trackingCode} como rechazado`}
           disabled={pkg.status === 'REJECTED'}
           onClick={() => emit('REJECTED')}
         >
-          <IonIcon slot="icon-only" icon={closeCircleOutline} />
+          <IonIcon slot="icon-only" icon={closeCircleOutline} aria-hidden="true" />
         </IonButton>
       </div>
     </div>

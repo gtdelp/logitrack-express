@@ -35,7 +35,10 @@ import '@ionic/react/css/palettes/dark.always.css';
 /* Theme variables */
 import './theme/variables.css';
 
-setupIonicReact();
+// Sin animaciones de Ionic si el sistema pide movimiento reducido.
+setupIonicReact({
+  animated: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+});
 
 const App: React.FC = () => (
   <IonApp>
