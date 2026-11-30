@@ -1,5 +1,7 @@
 # LogiTrack Express
 
+[![CI/CD](https://github.com/gtdelp/logitrack-express/actions/workflows/ci.yml/badge.svg)](https://github.com/gtdelp/logitrack-express/actions/workflows/ci.yml)
+
 Interfaz móvil/tablet para que los operarios de almacén reciban, inspeccionen y clasifiquen paquetes en cinta transportadora.
 Actividad 2 de **Desarrollo de Interfaces (0488)** · 2º DAM · curso 2026/2027.
 

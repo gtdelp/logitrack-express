@@ -91,7 +91,7 @@ w.h2('Enlaces y evidencias de evaluación')
 w.table(
     ['Recurso', 'Enlace', 'Descripción'],
     [
-        ['Repositorio Git', GITHUB, 'Código fuente, historial Git Flow (main, develop, feature/*) y carpeta `evidence/` con todas las evidencias. Se clona con `git clone logitrack-express.bundle`.'],
+        ['Repositorio Git', GITHUB, 'Código fuente, historial Git Flow (main, develop, feature/*) y carpeta `evidence/` con todas las evidencias. También va en el .zip como `logitrack-express.bundle`.'],
         ['Despliegue en producción (Vercel)', VERCEL, 'Compilado en los servidores de Vercel y servido por su CDN, accesible desde cualquier navegador. Lighthouse en producción: 90 · 100 · 100 · 100.'],
         ['Despliegue local (Docker)', 'http://localhost:8080', 'Imagen nginx generada con `docker compose up --build -d`.'],
         ['AWS emulado (LocalStack S3)', 'http://logitrack-express.s3-website.localhost.localstack.cloud:4566/', 'Mismo build publicado como sitio estático en un bucket S3 de LocalStack.'],
@@ -563,10 +563,13 @@ w.p(
     'y el build y publica `dist/`; (2) _accesibilidad_, que lanza Lighthouse y **rompe el build si la nota baja de '
     '100**; (3) _docker_, que construye la imagen y hace un _smoke test_ del contenedor; y (4) _localstack_, que '
     'levanta LocalStack como servicio, despliega el build en S3 con credenciales ficticias y comprueba que se sirve. '
-    'Cada paso del pipeline se ha ejecutado y verificado en local con los mismos comandos (Figuras 2 y 19 y '
-    'apartado 4.3.4). El workflow queda listo para ejecutarse en GitHub Actions en cuanto se publique el '
-    'repositorio, y el despliegue a producción no necesita guardar ningún token en él.'
+    'El pipeline se ha ejecutado en GitHub Actions al publicar el repositorio y los cuatro trabajos terminan '
+    f'en verde en 1 min 26 s ({GITHUB}/actions). Cada paso se verificó antes también en local con los mismos '
+    'comandos (Figuras 2 y 19 y apartado 4.3.4), y el despliegue a producción no necesita guardar ningún token '
+    'en el repositorio.'
 )
+if (ROOT / CAP / 'ci-github-actions.png').exists():
+    w.figure(CAP + 'ci-github-actions.png', 'Ejecución del pipeline CI/CD en GitHub Actions: los cuatro trabajos en verde.', 15)
 w.code_file('Trabajo de despliegue en LocalStack dentro del pipeline', '.github/workflows/ci.yml', 92, 126, 'YAML')
 
 # ---- Vercel
@@ -620,8 +623,7 @@ w.p(
 w.p(
     '**Límites de lo verificado:** las puntuaciones de Lighthouse se midieron en local con emulación móvil. La '
     'nota de rendimiento (81 en local, 90 en producción con compresión de Vercel) depende de la red y la CPU '
-    'simuladas. El workflow de GitHub Actions no se ha ejecutado en GitHub porque el repositorio se entrega como '
-    'paquete Git; cada uno de sus pasos sí se ha verificado en local.'
+    'simuladas, por lo que puede variar ligeramente entre ejecuciones.'
 )
 
 # ------------------------------------------------------------------ 6
@@ -685,7 +687,8 @@ w.table(
 w.h2('Anexo C · Cómo ejecutar el proyecto')
 w.code(
     'Puesta en marcha',
-    'git clone logitrack-express.bundle logitrack-express' + '\ncd logitrack-express\nnpm ci\n\n'
+    f'git clone {GITHUB}.git' + '\n# (o, sin conexión: git clone logitrack-express.bundle logitrack-express)'
+    '\ncd logitrack-express\nnpm ci\n\n'
     '# Desarrollo\nionic serve                          # http://localhost:8100\n\n'
     '# Calidad\nnpx tsc --noEmit && npx vitest run && npm run build\n\n'
     '# Despliegue local (Docker + LocalStack)\ndocker compose up --build -d\n'
