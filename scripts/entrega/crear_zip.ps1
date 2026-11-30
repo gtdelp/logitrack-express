@@ -14,7 +14,7 @@ if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Path $stage | Out-Null
 
 # 1. Memoria
-Copy-Item (Join-Path $root 'memoria\DI_P1_TorresGuillermo.pdf') (Join-Path $stage '1_Memoria_DI_P1_TorresGuillermo.pdf')
+Copy-Item (Join-Path $root 'memoria\DI_P1_TorresGuillermo.pdf') (Join-Path $stage 'DI_P1_TorresGuillermo.pdf')
 
 # 2. Código completo (git archive del commit actual: sin node_modules ni ficheros ignorados)
 $src = Join-Path $stage '2_Codigo_y_Deploy_local_Docker_LocalStack_CICD'

@@ -24,7 +24,8 @@ try {
   # Se exporta a una ruta ASCII temporal: Word se bloquea con algunas rutas con caracteres como 'º'.
   $tmp = [string](Join-Path $env:TEMP "memoria_export.pdf")
   if (Test-Path $tmp) { Remove-Item $tmp -Force }
-  $doc.ExportAsFixedFormat([string]$tmp, 17)
+  # 17 = PDF; el último argumento (1 = wdExportCreateHeadingBookmarks) crea marcadores navegables por apartado.
+  $doc.ExportAsFixedFormat([string]$tmp, 17, $false, 0, 0, 1, 1, 0, $true, $true, 1)
   Write-Step 'PDF temporal exportado'
   Copy-Item $tmp $pdf -Force
   Write-Step "PDF copiado: $pdf"

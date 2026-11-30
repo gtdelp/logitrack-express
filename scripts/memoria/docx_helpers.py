@@ -86,29 +86,63 @@ def _add_bullet_numbering(doc) -> None:
 
 
 _INLINE = re.compile(r'(\*\*.+?\*\*|`.+?`|_.+?_)')
+_URL = re.compile(r'(https?://[^\s)»"<>`]+[^\s)»"<>`.,;:])')
+LINK_COLOR = RGBColor(0x05, 0x63, 0xC1)
+
+
+def _add_hyperlink(par, url: str, text: str):
+    """Hipervínculo externo real (clicable en Word y en el PDF exportado)."""
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+    from docx.text.run import Run
+
+    r_id = par.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    link = OxmlElement('w:hyperlink')
+    link.set(qn('r:id'), r_id)
+    r = OxmlElement('w:r')
+    link.append(r)
+    par._p.append(link)
+    run = Run(r, par)
+    run.text = text
+    run.font.color.rgb = LINK_COLOR
+    run.font.underline = True
+    return run
+
+
+def _add_text(par, text: str):
+    """Añade texto convirtiendo las URL en hipervínculos; devuelve los runs creados."""
+    runs = []
+    for chunk in _URL.split(text):
+        if not chunk:
+            continue
+        runs.append(_add_hyperlink(par, chunk, chunk) if _URL.fullmatch(chunk) else par.add_run(chunk))
+    return runs
 
 
 def add_inline(par, text: str, size: float | None = None) -> None:
-    """Markdown mínimo: **negrita**, `código`, _cursiva_."""
+    """Markdown mínimo: **negrita**, `código`, _cursiva_. Las URL se convierten en enlaces."""
     for part in _INLINE.split(text):
         if not part:
             continue
         if part.startswith('**') and part.endswith('**'):
-            run = par.add_run(part[2:-2])
-            run.bold = True
+            runs = _add_text(par, part[2:-2])
+            for run in runs:
+                run.bold = True
         elif part.startswith('`') and part.endswith('`'):
-            run = par.add_run(part[1:-1])
-            run.font.name = CODE_FONT
-            run.font.size = Pt((size or 11) - 1.5)
-            run.font.color.rgb = RGBColor(0x9C, 0x1C, 0x4F)
+            for run in _add_text(par, part[1:-1]):
+                run.font.name = CODE_FONT
+                run.font.size = Pt((size or 11) - 1.5)
+                if run.font.color.rgb != LINK_COLOR:
+                    run.font.color.rgb = RGBColor(0x9C, 0x1C, 0x4F)
             continue
         elif part.startswith('_') and part.endswith('_') and len(part) > 2:
-            run = par.add_run(part[1:-1])
-            run.italic = True
+            runs = _add_text(par, part[1:-1])
+            for run in runs:
+                run.italic = True
         else:
-            run = par.add_run(part)
+            runs = _add_text(par, part)
         if size:
-            run.font.size = Pt(size)
+            for run in runs:
+                run.font.size = Pt(size)
 
 
 class Writer:
