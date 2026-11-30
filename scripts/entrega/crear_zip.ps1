@@ -35,27 +35,6 @@ foreach ($f in 'vercel-produccion.png', 'vercel-lighthouse.png') {
   if (Test-Path (Join-Path $cap $f)) { Copy-Item (Join-Path $cap $f) $ver }
 }
 
-$leeme = @"
-ACTIVIDAD 2 · DESARROLLO DE INTERFACES (0488) · 2º DAM · 2026/2027
-Alumno: Guillermo Torres · Tutor: Carmelo
-
-ENTREGABLES
-1. Memoria en PDF (plantilla del centro + APA 7): 1_Memoria_DI_P1_TorresGuillermo.pdf
-2. Deploy local Docker + AWS emulado (LocalStack) + CI/CD:
-   2_Codigo_y_Deploy_local_Docker_LocalStack_CICD/logitrack-express/
-     - Dockerfile, docker-compose.yml, docker/nginx.conf, scripts/deploy-localstack.sh
-     - .github/workflows/ci.yml  (tipos, tests, build, Lighthouse=100, Docker, LocalStack)
-     - evidence/  (todas las evidencias citadas en la memoria)
-   Ejecutar:  npm ci ; docker compose up --build -d
-     App nginx:     http://localhost:8080
-     S3 LocalStack: http://logitrack-express.s3-website.localhost.localstack.cloud:4566/
-3. Deploy en Vercel: $Vercel
-   Configuración: 3_Deploy_Vercel/vercel.json
-
-Repositorio Git (historial completo, Git Flow): 2_Codigo_y_Deploy_local_Docker_LocalStack_CICD/logitrack-express.bundle
-   Clonar:  git clone logitrack-express.bundle logitrack-express
-"@
-Set-Content -Path (Join-Path $stage 'LEEME.txt') -Value $leeme -Encoding UTF8
 
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
